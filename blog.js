@@ -14,29 +14,22 @@ const tagsEl = document.getElementById('tag-bar'); // tags (visible in blog list
 const blogPostView = document.getElementById('blog-post');
 const postBody = document.getElementById('post-body');
 
-// about page
+// other pages
 const about = document.getElementById('about');
+const links = document.getElementById('links');
 
-// nav side effects....
-const navToAbout = () => {
+const hideAllExcept = (thang) => {
   blogListView.style.display = 'none';
-  tagsEl.style.display = 'none';
   blogPostView.style.display = 'none';
-  about.style.display = '';
-}
-
-const navToPosts = () => {
-  blogListView.style.display = '';
-  tagsEl.style.display = '';
   about.style.display = 'none';
-  blogPostView.style.display = 'none';
-}
-
-const navToPost = () => {
-  blogListView.style.display = 'none';
-  tagsEl.style.display = 'none';
-  about.style.display = 'none';
-  blogPostView.style.display = '';
+  links.style.display = 'none';
+  thang.style.display = '';
+  document.body.classList.toggle('links', thang === links);  // starry background
+  if (thang !== links) {
+    const harvester = document.getElementById('harvester');
+    harvester.pause();
+    harvester.currentTime = 0;
+  }
 }
 
 let posts = [];  // will fill l8rrrr
@@ -45,7 +38,7 @@ const byDateDesc = (a, b) => b.date.localeCompare(a.date);  // newest first
 
 // Render the post list, optionally filtered to a single tag.
 function renderList(activeTag) {
-  navToPosts();
+  hideAllExcept(blogListView)
   const allTags = [...new Set(posts.flatMap(p => p.tags))].sort();
 
   // Tag filter chips. "All" clears the filter.
@@ -77,7 +70,7 @@ function renderList(activeTag) {
 
 // Fetch one post's markdown and render it.
 function renderPost(slug) {
-  navToPost()
+  hideAllExcept(blogPostView)
   const post = posts.find(p => p.slug === slug);
   if (!post) { location.hash = '#blog'; return; }
 
@@ -98,7 +91,8 @@ function renderPost(slug) {
 }
 
 function renderAbout() {
-  navToAbout()
+  console.log("abouttt")
+  hideAllExcept(about);
   fetch("about.md")
     .then(r => r.text())
     .then(md => {
@@ -111,21 +105,30 @@ function renderAbout() {
     })
 }
 
+function renderLinks() {
+  hideAllExcept(links);
+  fetch("links/index.html")
+    .then(r => r.text())
+    .then(html => {
+      document.getElementById('links-body').innerHTML = html;
+      initLinks();  // links/app.js
+    })
+}
+
 // Map the current hash to a view.
 function route() {
   const hash = location.hash;
-  console.log('am i even here')
-  if (!hash.startsWith('#blog') && !hash.startsWith('#about')) return;  // a normal doc anchor — ignore
-
-  console.log('or herer')
+  if (!hash.startsWith('#blog') && !hash.startsWith('#links') && !hash.startsWith('#about')) return;  // a normal doc anchor — ignore
 
   const postMatch = hash.match(/^#blog\/post\/(.+)$/);
   const tagMatch = hash.match(/^#blog\/tag\/(.+)$/);
   const aboutMatch = hash.match(/^#about$/);
+  const linksMatch = hash.match(/^#links$/);
 
   if (postMatch) renderPost(decodeURIComponent(postMatch[1]));
   else if (tagMatch) renderList(decodeURIComponent(tagMatch[1]));
   else if (aboutMatch) renderAbout();
+  else if (linksMatch) renderLinks();
   else renderList(null);
 }
 

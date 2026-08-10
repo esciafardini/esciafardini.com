@@ -1,12 +1,16 @@
-### Is it possible to actually learn software development in the age of LLMs?
+### Is it worth it to slow down and code in the age of LLMs?
+
 ```c
 char[] answer = "I think so";
 ```
 
-I am accumulating so much cognitive debt shipping features and bug fixes with Claude. I hope one day I am encouraged to use AI less, not more. I think it will happen. Check back in 2029. Does the CEO still want you to be token-maxxing?
+I am accumulating cognitive debt shipping features and bug fixes with Claude. Company policy is not within the realm of my control.
 
-### Topics I plan to cover:
-- Deploying this website
-- Hand rolling a C server to serve these markdown files during local development
-- Side stepping React lifecycle events to implement an @user tagging system
-- Health (as a programmer)
+What is in my control? How I spend my time spent studying and learning concepts. I will continue to keep my skills sharp & build projects without handing everything off to an AI agent.
+
+### What is the website for?
+- Keeping myself sharp
+- Keeping myself accountable
+- Personal Documentation
+- Tracking projects I'm working on
+- Tracking topics I'm studying

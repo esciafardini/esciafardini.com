@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ESC</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Coral+Pixels&family=Jacquard+12+Charted&family=Press+Start+2P&family=Zen+Old+Mincho&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="links/style.css">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <!-- Syntax-highlighting theme (Tokyo Night — pairs with the Kanagawa palette) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/tokyo-night-dark.min.css">
@@ -17,6 +21,7 @@
       <nav>
         <a href="#blog">Posts</a>
         <a href="#about">About</a>
+        <a href="#links">Links</a>
       </nav>
     </aside>
 
@@ -26,10 +31,9 @@
       <!--  BLOG                                        -->
       <!-- =========================================== -->
 
-      <div class="tag-bar" id="tag-bar"></div>
-
       <!-- List view: tag filters + post list (both populated by the script below) -->
       <div id="blog-list">
+        <div class="tag-bar" id="tag-bar"></div>
         <ul class="side-bar" id="side-bar"></ul>
       </div>
 
@@ -42,6 +46,13 @@
         <div class="about-body" id="about-body"></div>
       </article>
 
+      <div id="links" style="display:none;">
+        <div id="links-body"></div>
+      </div>
+
+      <!-- Lives outside #links-body so hideAllExcept() can stop it on nav -->
+      <audio id="harvester" src="links/harvester_1996.mp3" preload="none"></audio>
+
     </main>
 
     <!-- For security purposes... -->
@@ -52,6 +63,7 @@
     <!-- highlight.js's common bundle omits Clojure, so register it explicitly -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/clojure.min.js"></script>
     <!-- The blog engine itself. Must load after marked/highlight.js above, which it depends on. -->
+    <script src="links/app.js"></script>
     <script src="blog.js"></script>
 
   </body>

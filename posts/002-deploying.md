@@ -2,69 +2,58 @@ On the process of getting this page live on internet!
 
 ## Specifications
 
-```markdown
-"What is your website and what does it do?"
--Arnold Schwarzenegger
 ```
-- Static webpage (no database)
+"What is your website and what does it do?"
+-A. Schwarzenegger
+```
+- A static webpage (no database)
 - All javascript dependencies load from external URLs (no npm needed)
-- Absolutely NO React.js (this is my safe space)
+- Vanilla Javascript when possible (no React.js)
 - Github pages for deployment (free, simple)
-- Utilize custom domain name `esciafardini.com` (registered via Cloudflare)
-- Need to render markdown files via fetch()
-  - Required local HTTP server to make this work in dev
-  - Does this come for free with Github Pages?
+- Domain name: `esciafardini.com` (via Cloudflare)
+- Renders markdown files via fetch()
 
 ## Buying The Domain Name
-I use Cloudflare for purchasing domain names because they don't bait & switch you with a higher price after one year of use.
+I use Cloudflare for purchasing domain names because they don't bait & switch you with a higher price after one year of use (for *now*).
 
 ## Steps To Getting This Page Live
-```markdown
+```
 "If I did it..."
--O.J. Simpson
-```
-Probably a futile exercise to document the steps here, but this *really* is what I did!!!!
-
-1. Create a Github repo & push the website's code to it
-2. From settings in Github Repo → navigate to `Pages`
-3. Set the `main` branch for deployments
-
-WHOA! The page just started working at `esciafardini.github.io/esciafardini.com` - Insane, I know. I couldn't believe it myself.
-
-Wow. Simple. Incredible. Okay.
-
-Next step: point `esciafardini.com` to `esciafardini.github.io/esciafardini.com`
-
-```bash
-Q: WHAT DO I WANT?!?!?!
-
-A: THE WEBSITE FROM MY GITHUB SERVED AT MY PURCHASED DOMAIN URL
-
-Q: WHEN DO I WANT IT?!?!?!
-
-A: NOW!!!!!
+-O.J. Sampson
 ```
 
-I saw a warning on github:
+Perhaps it is a futile exercise to document the steps to getting this website deployed - but this *really* happened!!!!
+
+1. Create a Github repository & push my work to it
+2. From Github project settings → `Pages`
+3. Set `main` branch for deployment
+
+Behold! The page just works at `esciafardini.github.io/esciafardini.com` 
+
+Wow. Simple. Okay.
+
+Next step: point my `esciafardini.com` domain to `esciafardini.github.io/esciafardini.com`
+
+At this stage, I saw a warning on github:
 ```markdown
 Make sure you add your custom domain to your GitHub Pages site BEFORE configuring your custom domain with your DNS provider.
 ```
 
-This brought me to my next step...
+Okay...
 
 4. Add my custom domain name `esciafardini.com` to Github Pages
 
-Sure, okay, but adding my custom domain to Github Pages gave me an error message:
-
 ![ERROR](posts/images/002-github-error.png)
 
-GitHub ran a DNS check on `esciafardini.com` and said "No man, this domain does not resolve to one of our servers. Fix it or continue getting FAILURE messages."
+Oh, what is this?
 
-Adding the domain name did have a side effect though - there is now a CNAME file in the GitHub repo. Interesting...
+GitHub ran a DNS check on `esciafardini.com` and said "No!!! This domain does not resolve to one of our servers. Fix it or continue to FAIL."
+
+Adding the domain name did have a side effect - there is now a CNAME file in the GitHub repo. Interesting...
 
 5. Consult these docs: [Managing A Custom Domain for Github Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 
-Okay, it looks like I have to configure A and CNAME records in Cloudflare first? GitHub's `A` addresses are provided in the documentation linked above. Also need a www CNAME for the website. These can be added to my Cloudflare account it looks like. Mmmm, this feels a little chicken-egg to me, especially considering that warning about "adding your custom domain BEFORE configuring on your DNS provider". Whatever, I will carry on.
+Okay, it looks like I have to configure A and CNAME records in Cloudflare. GitHub's `A` addresses are provided in the documentation linked above. Also need a www CNAME for the website. These can be added to my Cloudflare account.
 
 6. Configure `A` and `CNAME` records in Cloudflare
 
@@ -78,15 +67,11 @@ And it's alive!
 
 DNS is configured such that `esciafardini.com` maps to GitHub Pages servers. It works!!!!
 
-After about 5 minutes, the TLS certificate was provisioned. I was able to "Enforce HTTPS" and so this webpage will only be served via HTTPS!
+After about 5 minutes, the TLS certificate was provisioned. I was able to "Enforce HTTPS" and so this webpage will only be served via HTTPS.
 
-## Fear-Based Recollection
-I think I did things in the right order? Recalling github's warning:
-```markdown
-Make sure you add your custom domain to your GitHub Pages site BEFORE configuring your custom domain with your DNS provider.
-```
+## In Summary
 
-This is that chicken-egg thing I mentioned earlier. I'm still unsure about the whole thing to be honest. I added the domain `esciafardini.com` to GitHub first (just like they told me to) but the DNS check failed. The CNAME was claimed on Github's end (or at least a file was created in the repo - is that the same thing???), but no records were configured yet in Cloudflare. Next, I added the `A` and the `CNAME` records in Cloudflare and everything fell into place.
+I added the domain `esciafardini.com` to GitHub first (just like they told me to) but the DNS check failed. The CNAME was claimed on Github's end, but no records were configured yet in Cloudflare. Next, I added the `A` and the `CNAME` records in Cloudflare and everything fell into place.
 
 ## Questions, Answers
 

@@ -32,9 +32,9 @@ struct HTTPRequest http_request_constructor(char *request_string) {
   if (strcmp(URI, "/") == 0) {
     request.URI = "/index.html";
     request.expected_content_type = "text/html";
-  } else if (strcmp(URI, "/style.css") == 0) {
+  } else if (dot && !strcmp(dot, ".css")) {
     request.expected_content_type = "text/css";
-  } else if (strcmp(URI, "/blog.js") == 0) {
+  } else if (dot && !strcmp(dot, ".js")) {
     request.expected_content_type = "text/javascript";
   } else if (strcmp(URI, "/favicon.ico") == 0) {
     request.expected_content_type = "image/x-icon";
@@ -42,8 +42,14 @@ struct HTTPRequest http_request_constructor(char *request_string) {
     request.expected_content_type = "application/json";
   } else if (dot && !strcmp(dot, ".md")) {
     request.expected_content_type = "text/markdown";
+  } else if (dot && !strcmp(dot, ".html")) {
+    request.expected_content_type = "text/html";
   } else if (dot && !strcmp(dot, ".png")) {
     request.expected_content_type = "image/png";
+  } else if (dot && !strcmp(dot, ".gif")) {
+    request.expected_content_type = "image/gif";
+  } else if (dot && !strcmp(dot, ".mp3")) {
+    request.expected_content_type = "audio/mpeg";
   }
 
   char *HTTP_Version = strtok(NULL, " ");

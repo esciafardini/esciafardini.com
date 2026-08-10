@@ -1,43 +1,14 @@
 [
   {
-    "slug": "bartleby",
-    "title": "I'd Prefer Not To...",
-    "date": "2026-08-05",
-    "tags": [],
-    "file": "posts/008-bartleby.md"
-  },
-  {
-    "slug": "bash-quest-three",
-    "title": "Bash Quest 3",
-    "date": "2026-07-15",
-    "tags": [
-      "bash",
-      "obsidian"
-    ],
-    "file": "posts/007-bashing-at-intervals.md"
-  },
-  {
-    "slug": "bash-quest-two",
-    "title": "Bash Quest 2",
-    "date": "2026-07-09",
-    "tags": [
-      "bash"
-    ],
-    "file": "posts/006-bash-part-two.md"
-  },
-  {
-    "slug": "bash-quest",
-    "title": "Bash Quest",
-    "date": "2026-07-08",
-    "tags": [
-      "bash",
-      "self-referential"
-    ],
-    "file": "posts/005-bash-script.md"
+    "slug": "release-me",
+    "title": "I'm Not Clicking On Links About The Death Of Software Engineering Anymore",
+    "date": "2026-11-03",
+    "tags": ["self-study", "optimism"],
+    "file": "posts/005-release_me.md"
   },
   {
     "slug": "transducers",
-    "title": "Transducers (in Clojure)",
+    "title": "Clojure Transducers",
     "date": "2026-06-25",
     "tags": [
       "clojure"
@@ -49,7 +20,6 @@
     "title": "Opaque Origins: HTTP Server From Scratch",
     "date": "2026-06-23",
     "tags": [
-      "http",
       "c",
       "self-referential"
     ],
@@ -60,8 +30,7 @@
     "title": "Deploying This Website",
     "date": "2026-06-18",
     "tags": [
-      "self-referential",
-      "deployment"
+      "self-referential"
     ],
     "file": "posts/002-deploying.md"
   },
