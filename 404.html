@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>404</title>
+<p>Page not found. <a href="/">Home</a></p>
+<script>
+  // GitHub Pages has no rewrites: send /silmarillion/chapter/3 etc. to the app, which restores the path
+  if (/^\/silmarillion\/(chapter|page)\/\d+\/?$/.test(location.pathname)) {
+    sessionStorage.setItem("silmarillion-path", location.pathname);
+    location.replace("/silmarillion/");
+  }
+</script>
